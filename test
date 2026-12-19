@@ -1,0 +1,34 @@
+K: field : scalars: real numbers oor complex numbers;
+    Real numbers are generally represented as floats; complex numbers as pairs
+    of floats, with a special multiplication and division
+
+A commutative group V (roughly put: an algebraic structure where you can
+add and subtract elements, under the rules of usual arithmetic; but not necessarily
+multiply them or divide them). The elements of V are called "vectors". For finite
+dimensions, V is always equivalent to K^n, with n a natural number, and n is called
+the "dimension" of V . This means that in finite dimensions, V can ALWAYS be
+understood as a list/array/tuple containing n elements of K. This also means that
+every field K can be understood as a 1D vector space. We generally denote vectors
+with Latin letters.
+
+• An operation, called scalar multiplication (or scaling multiplication), which allows
+us to combine elements of K and V . We can’t add or subtract an element of K with
+an element of V , but we can multiply an element of K and an element of V , which
+returns an element of V .
+
+
+You are not allowed to use any mathematical library, even the one included in your
+language’s standard library, unless explicitly stated otherwise.
+• For every exercise you may have to respect a given time and/or space complexity.
+These will be checked during peer review.
+• The time complexity is calculated relative to the number of executed instructions.
+• The space complexity is calculated relative to the maximum amount of memory
+allocated simultaneously.
+• Both have to be calculated against the size of the function’s input (a number,
+the length of a string, etc...).
+
+We recommend you to implement some utility functions, such as:
+• A function to return the size/shape of a vector/matrix.
+• A function to tell if a matrix is square.
+• A function to print a vector/matrix on the standard output.
+• A function to reshape a vector into a matrix, and vice-versa.
