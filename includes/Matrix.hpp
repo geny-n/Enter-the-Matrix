@@ -4,6 +4,7 @@
 #include <iostream>
 #include <vector>
 #include <initializer_list>
+#include <iomanip>
 
 template <typename K>
 class Mat
@@ -12,38 +13,82 @@ class Mat
 
     public :
         Mat(void) {}
-        Mat(const std::initializer_list<std::initializer_list<K>>& lst) : val(lst) {}
+        Mat(const std::initializer_list<std::vector<K>>& lst) : val(lst) {}
         size_t size_row() const { return (val.size()); }
-        size_t size_col() const { return (val[0].size()); }
-        // const K& operator[](size_t i) const { return (val[i]); }
+        size_t size_col() const
+        {
+            if (val.empty() || val[0].size() == 0)
+            {
+                std::cout << "Error matrix empty" << std::endl;
+                return (0);
+            }
+            return (val[0].size());
+        }
+        const K& operator()(size_t row, size_t col) const { return (val[row][col]); }
 
         void add(const Mat<K>& a)
         {
-            // if (val.size() != a.val.size())
-            // {
-            //     std::cout << "Error value" << std::endl;
-            //     return;
-            // };
-            for (size_t col; col < a.col.size(); col++)
+            if (size_row() != a.size_row() || size_col() != a.size_col())
             {
-                for (row ++)
+                std::cout << "Error value" << std::endl;
+                return;
+            };
+            for (size_t row = 0; row < a.size_row(); row++)
+            {
+                for (size_t col = 0; col < a.size_col(); col ++)
                 {
                     val[row][col] += a.val[row][col];
                 }
             }
         }
+
+        void sub(const Mat<K>& a)
+        {
+            if (size_row() != a.size_row() || size_col() != a.size_col())
+            {
+                std::cout << "Error value" << std::endl;
+                return;
+            };
+            for (size_t row = 0; row < a.size_row(); row++)
+            {
+                for (size_t col = 0; col < a.size_col(); col ++)
+                {
+                    val[row][col] -= a.val[row][col];
+                }
+            }
+        }
+
+        void scl(const K& a)
+        {
+            for (size_t row = 0; row < size_row(); row++)
+            {
+                for (size_t col = 0; col < size_col(); col ++)
+                {
+                    val[row][col] *= a;
+                }
+            }
+        }
+
 };
 
-// template <typename T>
-// std::ostream& operator << (std::ostream& out, const Vector<T>& t)
-// {
-//     out << "[";
-//     for (size_t i = 0; i < t.size(); i++)
-//     {
-//         out << " " << t[i];
-//     }
-//     out << " ]";
-//     return (out);
-// }
+template <typename T>
+std::ostream& operator << (std::ostream& out, const Mat<T>& t)
+{
+    for (size_t row = 0; row < t.size_row(); row++)
+    {
+        out << "[";
+        for (size_t col = 0; col < t.size_col(); col ++)
+        {
+            out << std::fixed << std::setprecision(1) << t(row, col);
+            if (col + 1 != t.size_col())
+                out << ", ";
+        }
+        out << "]";
+        if (row + 1 != t.size_row())
+            out << ",";
+        out << std::endl;
+    }
+    return (out);
+}
 
 #endif
