@@ -82,11 +82,14 @@ Vector<K> linear_combination (const std::vector<Vector<K>>& u, const std::vector
     {
         for (size_t j = 0; j < result.size(); j++)
         {
-            result[j] = std::fma(u[i][j], coefs[i], result[j]);
+            result[j] = std::fma(u[i][j], coefs[i], result[j]); // res = (a * b) + c
         }
     }
     return (result);
 }
+
+template <typename K>
+lerp
 
 template <typename T>
 std::ostream& operator << (std::ostream& out, const Vector<T>& t)
