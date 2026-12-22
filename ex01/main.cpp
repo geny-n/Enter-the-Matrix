@@ -11,6 +11,6 @@ int main(void)
 
     std::cout << linear_combination<float>({e1, e2, e3}, {10.f, -2.f, 0.5f}) << std::endl;
 
-    // std::cout << linear_combination<float>({v1, v2}, {10.f, -2.f}) << std::endl;
+    std::cout << linear_combination<float>({v1, v2}, {10.f, -2.f}) << std::endl;
     return (0);
 }

@@ -4,8 +4,9 @@
 #include <iostream>
 #include <vector>
 #include <initializer_list>
-#include <stdexcept>
-#include <iomanip>
+#include <stdexcept>//lancer des exception
+#include <iomanip>//afficher float ex : 2.0f 4.0f ...
+#include <cmath>//exo01 fma
 
 template <typename K>
 class Vector
@@ -22,12 +23,17 @@ class Vector
                 throw std::out_of_range("index out of range");
             return (val[i]);
         }
-
+        K& operator[](size_t i)
+        {
+            if (i >= val.size())
+                throw std::out_of_range("index out of range");
+            return (val[i]);
+        }   
         void add(const Vector<K>& a)
         {
             if (val.size() != a.val.size())
             {
-                std::cout << "Error value" << std::endl;
+                std::cerr << "Error value" << std::endl;
                 return;
             };
 
@@ -41,7 +47,7 @@ class Vector
         {
             if (val.size() != a.val.size())
             {
-                std::cout << "Error value" << std::endl;
+                std::cerr << "Error value" << std::endl;
                 return;
             };
 
@@ -64,21 +70,20 @@ class Vector
 template <typename K>
 Vector<K> linear_combination (const std::vector<Vector<K>>& u, const std::vector<K>& coefs)
 {
-    // Vector<K> a = u[0];
-    
-
-    Vector<float>result{2, 3, 4};
-    std::cout << u.size()<<std::endl;
-    std::cout << coefs.size()<<std::endl;
-    for (size_t i = 0; i < coefs.size(); i++)
+    if (u.empty() || coefs.empty() || u.size() != coefs.size())
     {
-        Vector<K> tmp = u[i];
-        tmp.scl(coefs[i]);
-        
+        std::cerr << "Error value" << std::endl;
+        return (Vector<K>());
     }
-    for (size_t y = 0; y < tmp.size(); y++)
+    Vector<K> result = u[0];
+    result.scl(coefs[0]);
+    
+    for (size_t i = 1; i < coefs.size(); i++)
     {
-        std::cout << tmp[y] <<std::endl;
+        for (size_t j = 0; j < result.size(); j++)
+        {
+            result[j] = std::fma(u[i][j], coefs[i], result[j]);
+        }
     }
     return (result);
 }
