@@ -2,7 +2,6 @@
 #define FUNC_HPP
 
 #include <iostream>
-#include <iomanip>//afficher float ex : 2.0f 4.0f ...
 
 template <typename N>
 N lerp(N u, N v, float t)
