@@ -65,6 +65,20 @@ class Vector
             }
         }
 
+        K dot(const Vector<K>& v) const
+        {
+            if (val.size() != v.val.size())
+            {
+                std::cerr << "Error both vectors must have the same dimension" << std::endl;
+                return (K());
+            }
+            K res = K(); //valeur de K par defaut = 0
+            for (size_t i = 0; i < val.size(); i++)
+            {
+                res = std::fma(val[i], v.val[i], res);
+            }
+            return (res);
+        }
 };
 
 template <typename K>

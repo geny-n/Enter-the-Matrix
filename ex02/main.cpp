@@ -5,6 +5,8 @@
 
 int main (void)
 {
+    std::cout << std::fixed << std::setprecision(1);
+
     std::cout << lerp(0.f, 1.f, 0.f) << std::endl;
     std::cout << lerp(0.f, 1.f, 1.f) << std::endl;
     std::cout << lerp(0.f, 1.f, 0.5f) << std::endl;
