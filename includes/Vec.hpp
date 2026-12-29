@@ -76,7 +76,7 @@ Vector<K> linear_combination (const std::vector<Vector<K>>& u, const std::vector
         return (Vector<K>());
     }
     Vector<K> result = u[0];
-    result.scl(coefs[0]);
+    result.scl(coefs[0]); // coef[0] * vec result 10,20,30
     
     for (size_t i = 1; i < coefs.size(); i++)
     {
@@ -89,7 +89,24 @@ Vector<K> linear_combination (const std::vector<Vector<K>>& u, const std::vector
 }
 
 template <typename K>
-lerp
+Vector<K>lerp(const Vector<K>& u, const Vector<K>& v, float t)
+{
+    if (t < 0 || t > 1)
+    {
+        std::cerr << "Error t must be in the range [0, 1]" << std::endl;
+        return (u);
+    }
+    if (t == 0)
+        return (u);
+    if (t == 1)
+        return (v);
+
+    Vector<K>res = v;
+    res.sub(u);
+    res.scl(t);
+    res.add(u);
+    return (res);
+}
 
 template <typename T>
 std::ostream& operator << (std::ostream& out, const Vector<T>& t)

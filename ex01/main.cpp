@@ -1,5 +1,10 @@
 #include "../includes/Vec.hpp"
 
+/* 
+    en maths :
+    e1*10 + e2*-0.2 + e3*0.5
+ */
+
 int main(void)
 {
     Vector<float> e1{1.f, 0.f, 0.f};

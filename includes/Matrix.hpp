@@ -71,6 +71,27 @@ class Mat
 
 };
 
+template <typename K>
+Mat<K>lerp(const Mat<K>& u, const Mat<K>& v, float t)
+{
+    if (t < 0 || t > 1)
+    {
+        std::cerr << "Error t must be in the range [0, 1]" << std::endl;
+        return (u);
+    }
+    if (t == 0)
+        return (u);
+    if (t == 1)
+        return (v);
+
+    Mat<K>res = v;
+    res.sub(u);
+    res.scl(t);
+    res.add(u);
+    return (res);
+}
+
+
 template <typename T>
 std::ostream& operator << (std::ostream& out, const Mat<T>& t)
 {
@@ -83,10 +104,7 @@ std::ostream& operator << (std::ostream& out, const Mat<T>& t)
             if (col + 1 != t.size_col())
                 out << ", ";
         }
-        out << "]";
-        if (row + 1 != t.size_row())
-            out << ",";
-        out << std::endl;
+        out << "]" << std::endl;
     }
     return (out);
 }
