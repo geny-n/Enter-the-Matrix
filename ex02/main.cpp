@@ -2,6 +2,14 @@
 #include "../includes/Vec.hpp"
 #include "../includes/Func.hpp"
 
+/* 
+    interpolation leneaire :
+        methode pour estimer une valeur situee entre 2 points inconnus
+        en supposant que la variation entres eux suit une ligne droite
+        2 points A et B 
+        si t nombre (scalaire) compris entre 0 ete 1 : un curseur
+        valeur = ((B - A) * t) + A
+*/
 
 int main (void)
 {

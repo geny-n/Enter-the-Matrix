@@ -1,5 +1,16 @@
 #include "../includes/Vec.hpp"
 
+/* 
+    dot product : produit scalaire
+        operation mathematique entre 2 vecteurs qui renvoie un nombre
+        u et v 2 vecteurs
+        2D : u(x, y) v(x, y)
+            u * v = ux*vx + uy*vy
+        
+        3D : u(x, y, z) v(x, y, z)
+            u * v = ux*vx + uy*vy + uz*vz
+*/
+
 int main (void)
 {
     std::cout << std::fixed << std::setprecision(1);

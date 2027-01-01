@@ -1,9 +1,12 @@
 #include "../includes/Vec.hpp"
 
-/* 
-    en maths :
-    e1*10 + e2*-0.2 + e3*0.5
- */
+
+/*
+    Combinaison linaire :
+        multiplier chacun des vecteurs par un coefficient(scalaire) puis additionner les vecteurs obtenus
+        si U est un vecteur et U  des scalaires
+            A1U1 + A2U2 + ... + AnUn
+*/
 
 int main(void)
 {
