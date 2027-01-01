@@ -6,6 +6,8 @@
 #include <initializer_list>
 #include <iomanip>
 
+#include "Vec.hpp"
+
 template <typename K>
 class Mat
 {
@@ -68,6 +70,26 @@ class Mat
                 }
             }
         }
+
+        void mul_vec(Vector<K>& v) const
+        {
+            // Vector<K> res;
+            if (size_col() != v.size())
+                std::cout << "sdf" << std::endl;
+            // matrix * vector = vector
+            // [A, B][C, D] * [E, F] = [AE+BF, CE+DF]
+            std::cout << *this << std::endl;
+        }
+
+        // Mat<K> mul_mat(Mat<K> v) const
+        // {
+        //     matrix * matrix = matrix
+        //     [A, B][C, D] * [E, F][G, H] = [AE+BG, AF+BH][CE+DG, CF+DH]
+        // }
+
+           
+    
+    
 
 };
 

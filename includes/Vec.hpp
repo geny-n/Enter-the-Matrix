@@ -6,7 +6,8 @@
 #include <initializer_list>
 #include <stdexcept>//lancer des exception
 #include <iomanip>//afficher float ex : 2.0f 4.0f ...
-#include <cmath>//exo01 fma
+#include <cmath>//std::fma
+#include <algorithm> //std::max
 
 template <typename K>
 class Vector
@@ -79,6 +80,44 @@ class Vector
             }
             return (res);
         }
+
+        float norm_1(void) const
+        {
+            float res = 0.f;
+            for (size_t i = 0; i < val.size(); i++)
+            {
+                K u = val[i];
+                if (u < 0)
+                    u *= -1; 
+                res += u;
+            }
+            return (res);
+        }
+
+        float norm(void) const
+        {
+            float res = 0;
+            for (size_t i = 0; i < val.size(); i++)
+            {
+                K u = val[i];
+                res = res + pow(u, 2);
+            }
+            res = pow(res, 0.5);
+            return (res);
+        }
+
+        float norm_inf(void) const
+        {
+            float res = 0;
+            for (size_t i = 0; i < val.size(); i++)
+            {
+                K u = val[i];
+                if (u < 0)
+                    u *= -1;
+                res = std::max(res, u);
+            }
+            return (res);
+        }
 };
 
 template <typename K>
@@ -103,7 +142,7 @@ Vector<K> linear_combination (const std::vector<Vector<K>>& u, const std::vector
 }
 
 template <typename K>
-Vector<K>lerp(const Vector<K>& u, const Vector<K>& v, float t)
+Vector<K> lerp(const Vector<K>& u, const Vector<K>& v, float t)
 {
     if (t < 0 || t > 1)
     {
@@ -119,6 +158,34 @@ Vector<K>lerp(const Vector<K>& u, const Vector<K>& v, float t)
     res.sub(u);
     res.scl(t);
     res.add(u);
+    return (res);
+}
+
+template <typename K>
+float angle_cos(const Vector<K>& u, const Vector<K>& v)
+{
+    if ((u.size() != v.size()) || (u.norm() * v.norm() == 0))
+    {
+        std::cerr << "Error value" << std::endl;
+        return (0.f);
+    }
+    return (u.dot(v) / (u.norm() * v.norm()));
+}
+
+template <typename K>
+Vector<K> cross_product(const Vector<K>& u, const Vector<K>& v)
+{
+    if ((u.size() != 3 || (v.size()) != 3))
+    {
+        std::cerr << "Error value" << std::endl;
+        return (u);
+    }
+    Vector<K> res {
+        u[1]*v[2] - u[2]*v[1],
+        u[2]*v[0] - u[0]*v[2],
+        u[0]*v[1] - u[1]*v[0],
+    };
+    
     return (res);
 }
 
